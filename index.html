@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#fbf8f3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Révisions LFO">
-<title>LFO - Gilles Daram - Révisions partie 1 (trimestre 1)</title>
+<title>LFO - Gilles Daram - Révisions technologie 3e</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -151,11 +151,55 @@ nav.tabs button.on{color:#fff;background:#1d2135}
 .conv .dec{text-align:center;font-size:1.8rem;font-weight:700;color:var(--deep);font-family:"Baloo 2",Nunito,sans-serif;margin-top:8px}
 .conv .sum{text-align:center;font-size:.88rem;color:var(--muted);min-height:1.3em}
 .conv input[type=range]{width:100%;accent-color:var(--acc);margin-top:8px}
+
+/* ===== Accueil ===== */
+.acc-logo{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;justify-content:center;margin:4px 0 16px}
+.acc-logo img{height:66px;width:auto}
+.intro p{margin:0 0 6px}.intro p:last-child{margin:0}
+.tri{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:none;color:#fff;padding:18px}
+.tri .ico{font-size:1.8rem;width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.28);display:grid;place-items:center;flex:none}
+.tri .tt{font-family:"Baloo 2",Nunito,sans-serif;font-weight:700;font-size:1.5rem;line-height:1.1}
+.tri .ts{font-size:.92rem;opacity:.96}
+.tri .tm{font-size:.76rem;font-weight:800;background:rgba(255,255,255,.92);color:#1d2135;border-radius:99px;padding:2px 9px;display:inline-block;margin-top:6px}
+.tri .chev{margin-left:auto;font-size:1.5rem}
+.tri[disabled]{opacity:.5;cursor:default}
+/* ===== Blocs Scratch ===== */
+.scratch-wrap{overflow-x:auto;background:#f7f5f0;border:1px solid var(--line);border-radius:12px;padding:12px;margin:6px 0 10px}
+.script{display:inline-flex;flex-direction:column;align-items:flex-start;font:700 12.5px/1.25 Nunito,sans-serif;color:#fff}
+.sb,.sct{padding:7px 10px;white-space:nowrap;display:flex;align-items:center;gap:5px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.14)}
+.sb{border-radius:5px;margin-bottom:1px}
+.sb.hat{border-radius:18px 18px 5px 5px;padding-top:12px;min-width:150px}
+.sct{border-radius:5px 5px 5px 0;min-width:130px}
+.sct.mid{border-radius:0 5px 5px 0;box-shadow:none}
+.sc{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:1px}
+.scm{display:flex;align-items:stretch}
+.sca{width:14px;flex:none}
+.sci{display:flex;flex-direction:column;align-items:flex-start;padding:2px 0;min-height:20px}
+.scb{height:13px;width:130px;border-radius:0 5px 5px 5px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.14)}
+.sin{background:#fff;color:#575e75;border-radius:99px;padding:1px 8px}
+.sdd{background:rgba(0,0,0,.14);border-radius:99px;padding:1px 7px}
+.srep{color:#fff;border-radius:99px;padding:2px 8px;display:inline-flex;align-items:center;gap:4px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.sbool{color:#fff;padding:3px 14px;display:inline-flex;align-items:center;gap:4px;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,9px 100%,0 50%)}
+.flag{color:#4cbf56;font-size:15px;text-shadow:0 0 1px #1a6b22}
+/* ===== Logigrammes ===== */
+svg.fc{width:100%;max-width:340px;height:auto;display:block;margin:6px auto 10px}
+svg.fc.sym{width:70px;height:34px;margin:0;flex:none}
+.fc .n{fill:#fff;stroke:var(--deep);stroke-width:1.8}
+.fc .n.t{fill:var(--soft)}
+.fc .n.d{fill:#fff8e6}
+.fc text{font:700 11px Nunito,sans-serif;fill:#1d2135;text-anchor:middle;dominant-baseline:middle}
+.fc .ln{stroke:#3a3f55;stroke-width:1.5;fill:none;marker-end:url(#ah)}
+.fc .ln.nm{marker-end:none}
+.fc text.lab{font:800 10px Nunito,sans-serif;fill:var(--deep)}
+.symrow{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.symrow:first-of-type{border-top:none}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3a3f55"/></marker></defs></svg>
 <div id="app"></div>
 <nav class="tabs"><div class="in">
+  <button data-tab="acc"><span class="i">🏠</span>Accueil</button>
   <button data-tab="home"><span class="i">📚</span>Fiches</button>
   <button data-tab="flash"><span class="i">🃏</span>Flashcards</button>
   <button data-tab="quiz"><span class="i">✅</span>Quiz</button>
@@ -186,6 +230,212 @@ const SCHEMA_RESEAU = `
  <line class="w" x1="70" y1="230" x2="95" y2="230"/><text class="t" x="125" y="234">filaire</text>
  <line class="d" x1="180" y1="230" x2="205" y2="230"/><text class="t" x="240" y="234">sans fil</text>
 </svg>`;
+
+
+/* ===================== OUTILS SCRATCH ===================== */
+const SB={ev:"#FFBF00",mo:"#4C97FF",lo:"#9966FF",ct:"#FFAB19",se:"#5CB1D6",op:"#59C059",va:"#FF8C1A",pe:"#0FBD8C",ex:"#0FBD8C"};
+const inp=v=>`<span class="sin">${v}</span>`;
+const dd=v=>`<span class="sdd">${v} ▾</span>`;
+const bool=(t,c="se")=>`<span class="sbool" style="background:${SB[c]}">${t}</span>`;
+const rep=(t,c="va")=>`<span class="srep" style="background:${SB[c]}">${t}</span>`;
+const blk=(c,t)=>`<div class="sb" style="background:${SB[c]}">${t}</div>`;
+const hat=(c,t)=>`<div class="sb hat" style="background:${SB[c]}">${t}</div>`;
+const cb=(t,inner,elseInner)=>{const k=SB.ct;return `<div class="sc"><div class="sct" style="background:${k}">${t}</div><div class="scm"><div class="sca" style="background:${k}"></div><div class="sci">${inner.join("")}</div></div>${elseInner?`<div class="sct mid" style="background:${k}">sinon</div><div class="scm"><div class="sca" style="background:${k}"></div><div class="sci">${elseInner.join("")}</div></div>`:""}<div class="scb" style="background:${k}"></div></div>`;};
+const script=(...b)=>`<div class="script">${b.join("")}</div>`;
+const SW=s=>`<div class="scratch-wrap">${s}</div>`;
+const FLAG=`quand <span class="flag">⚑</span> est cliqué`;
+
+const S_SEQ=script(hat("ev",FLAG),blk("lo",`dire ${inp("Bonjour !")} pendant ${inp(2)} secondes`),blk("mo",`avancer de ${inp(50)} pas`),blk("mo",`tourner ↻ de ${inp(90)} degrés`),blk("lo",`dire ${inp("Au revoir !")}`));
+const S_CARRE=script(hat("ev",FLAG),blk("pe","stylo en position d'écriture"),cb(`répéter ${inp(4)} fois`,[blk("mo",`avancer de ${inp(100)} pas`),blk("mo",`tourner ↻ de ${inp(90)} degrés`)]));
+const S_INF=script(hat("ev",FLAG),cb("répéter indéfiniment",[blk("mo",`avancer de ${inp(10)} pas`),blk("mo","rebondir si le bord est atteint")]));
+const S_JUSQ=script(hat("ev",FLAG),cb(`répéter jusqu'à ce que ${bool(`touche le ${dd("bord")} ?`)}`,[blk("mo",`avancer de ${inp(5)} pas`)]),blk("lo",`dire ${inp("Arrivé !")}`));
+const S_IMB=script(hat("ev",FLAG),blk("pe","stylo en position d'écriture"),cb(`répéter ${inp(6)} fois`,[cb(`répéter ${inp(4)} fois`,[blk("mo",`avancer de ${inp(50)} pas`),blk("mo",`tourner ↻ de ${inp(90)} degrés`)]),blk("mo",`tourner ↻ de ${inp(60)} degrés`)]));
+const S_SI=script(hat("ev",FLAG),cb("répéter indéfiniment",[cb(`si ${bool(`touche ${dd("espace")} pressée ?`)} alors`,[blk("lo",`dire ${inp("Hop !")} pendant ${inp(1)} secondes`)])]));
+const S_SINON=script(hat("ev",FLAG),blk("se",`demander ${inp("Combien font 7 × 8 ?")} et attendre`),cb(`si ${bool(`${rep("réponse","se")} = ${inp(56)}`,"op")} alors`,[blk("lo",`dire ${inp("Bravo !")}`)],[blk("lo",`dire ${inp("Essaie encore !")}`)]));
+const S_VAR=script(hat("ev",FLAG),blk("va",`mettre ${dd("compteur")} à ${inp(0)}`),cb(`répéter ${inp(5)} fois`,[blk("va",`ajouter ${inp(1)} à ${dd("compteur")}`),blk("lo",`dire ${rep("compteur")} pendant ${inp(1)} secondes`)]));
+const S_LED=script(hat("ev",FLAG),blk("va",`mettre ${dd("compteur")} à ${inp(0)}`),cb(`répéter jusqu'à ce que ${bool(`${rep("compteur")} = ${inp(5)}`,"op")}`,[blk("ex","allumer la LED"),blk("ct",`attendre ${inp(1)} secondes`),blk("ex","éteindre la LED"),blk("ct",`attendre ${inp(1)} secondes`),blk("va",`ajouter ${inp(1)} à ${dd("compteur")}`)]));
+const Q_IMB=script(cb(`répéter ${inp(3)} fois`,[cb(`répéter ${inp(4)} fois`,[blk("mo",`avancer de ${inp(10)} pas`)])]));
+const Q_SCORE=script(blk("va",`mettre ${dd("score")} à ${inp(0)}`),cb(`répéter ${inp(5)} fois`,[blk("va",`ajouter ${inp(2)} à ${dd("score")}`)]));
+const Q_X=script(blk("va",`mettre ${dd("x")} à ${inp(3)}`),blk("va",`mettre ${dd("x")} à ${rep(`${rep("x")} + ${inp(4)}`,"op")}`));
+const Q_TRI=script(cb(`répéter ${inp(3)} fois`,[blk("mo",`avancer de ${inp(100)} pas`),blk("mo",`tourner ↻ de ${inp(120)} degrés`)]));
+
+/* ===================== OUTILS LOGIGRAMME ===================== */
+const tx=(x,y,l)=>{const L=l.split("\n");return `<text x="${x}" y="${y-(L.length-1)*6.5}">${L.map((s,i)=>`<tspan x="${x}" dy="${i?13:0}">${s}</tspan>`).join("")}</text>`;};
+const nT=(x,y,w,h,l)=>`<rect class="n t" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}"/>`+tx(x,y,l);
+const nA=(x,y,w,h,l)=>`<rect class="n" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="3"/>`+tx(x,y,l);
+const nIO=(x,y,w,h,l)=>`<polygon class="n" points="${x-w/2+12},${y-h/2} ${x+w/2},${y-h/2} ${x+w/2-12},${y+h/2} ${x-w/2},${y+h/2}"/>`+tx(x,y,l);
+const nD=(x,y,w,h,l)=>`<polygon class="n d" points="${x},${y-h/2} ${x+w/2},${y} ${x},${y+h/2} ${x-w/2},${y}"/>`+tx(x,y,l);
+const ar=d=>`<path class="ln" d="${d}"/>`;
+const li=d=>`<path class="ln nm" d="${d}"/>`;
+const lab=(x,y,t)=>`<text class="lab" x="${x}" y="${y}">${t}</text>`;
+const FCSVG=(w,h,c,lbl)=>`<svg class="fc" viewBox="0 0 ${w} ${h}" role="img" aria-label="${lbl}">${c}</svg>`;
+
+const FC_SEQ=FCSVG(260,245,
+  nT(130,20,90,28,"Début")+ar("M130,34 V56")+
+  nA(130,70,170,28,"Allumer la lampe")+ar("M130,84 V107")+
+  nA(130,121,170,28,"Attendre 5 secondes")+ar("M130,135 V158")+
+  nA(130,172,170,28,"Éteindre la lampe")+ar("M130,186 V209")+
+  nT(130,223,90,28,"Fin"),"Logigramme d'une séquence");
+
+const FC_LAMPE=FCSVG(360,285,
+  nT(190,20,90,28,"Début")+ar("M190,34 V56")+
+  nIO(190,75,180,38,"Lire le capteur\nde présence")+ar("M190,94 V116")+
+  nD(190,146,150,60,"Présence\ndétectée ?")+
+  ar("M265,146 H305 V190")+lab(284,138,"OUI")+
+  ar("M115,146 H75 V190")+lab(96,138,"NON")+
+  nA(305,208,100,36,"Allumer\nla lampe")+nA(75,208,100,36,"Éteindre\nla lampe")+
+  li("M75,226 V250 H190")+li("M305,226 V250 H190")+
+  ar("M190,250 V272 H10 V46 H186"),"Logigramme de la lampe automatique");
+
+const FC_LED=FCSVG(300,395,
+  nT(130,20,90,28,"Début")+ar("M130,34 V54")+
+  nA(130,70,170,32,"Mettre compteur à 0")+ar("M130,86 V104")+
+  nA(130,124,170,40,"Allumer la LED\npuis attendre 1 s")+ar("M130,144 V162")+
+  nA(130,182,170,40,"Éteindre la LED\npuis attendre 1 s")+ar("M130,202 V220")+
+  nA(130,236,170,32,"Ajouter 1 au compteur")+ar("M130,252 V270")+
+  nD(130,300,150,60,"compteur = 5 ?")+
+  ar("M130,330 V352")+lab(146,343,"OUI")+
+  ar("M205,300 H262 V95 H134")+lab(232,292,"NON")+
+  nT(130,366,90,28,"Fin"),"Logigramme de la LED qui clignote 5 fois");
+
+const sym=s=>`<svg class="fc sym" viewBox="0 0 70 34" width="70" height="34">${s}</svg>`;
+const SYM_T=sym(`<rect class="n t" x="3" y="5" width="64" height="24" rx="12"/>`);
+const SYM_A=sym(`<rect class="n" x="3" y="5" width="64" height="24" rx="2"/>`);
+const SYM_D=sym(`<polygon class="n d" points="35,2 67,17 35,32 3,17"/>`);
+const SYM_IO=sym(`<polygon class="n" points="13,5 67,5 57,29 3,29"/>`);
+const SYM_AR=sym(`<path class="ln" d="M6,17 H60"/>`);
+const symrow=(s,t,d)=>`<div class="symrow">${s}<div><b>${t}</b><br>${d}</div></div>`;
+
+/* ===================== FICHES DU TRIMESTRE 2 ===================== */
+const FICHES_T2=[
+{
+ id:"scratch", trim:2, acc:"#f5a442", soft:"#fef0dc", deep:"#b5650f", chap:"Algorithmique · Scratch", code:"SFC3a · SFC3c · SFC3d · SFC3f · SFC3j", ico:"🐱",
+ titre:"Programmer avec Scratch : l'essentiel",
+ resume:"Séquences, boucles, boucles imbriquées, conditions, variables",
+ sections:[
+  {h:"Algorithme et programme", html:`<ul><li>Un <span class="kw">algorithme</span> est une suite d'instructions, dans un ordre précis, pour résoudre un problème ou réaliser une tâche (comme une recette de cuisine).</li>
+   <li>Un <span class="kw">programme</span> est un algorithme écrit dans un langage que la machine comprend : Scratch, Python…</li>
+   <li><b>Scratch</b> est un langage de <b>programmation graphique par blocs</b> : on emboîte des blocs. Leur couleur indique leur famille : <b style="color:#4C97FF">Mouvement</b>, <b style="color:#9966FF">Apparence</b>, <b style="color:#d99000">Événements</b>, <b style="color:#e08a00">Contrôle</b>, <b style="color:#2f97bd">Capteurs</b>, <b style="color:#3f9e3f">Opérateurs</b>, <b style="color:#e06f00">Variables</b>.</li></ul>`},
+  {h:"Événement et séquence d'instructions", html:`<p>Un programme démarre sur un <span class="kw">événement</span> : c'est le rôle du bloc « chapeau » (drapeau vert cliqué, touche pressée…).</p>
+   ${SW(S_SEQ)}
+   <p>Les blocs s'exécutent <b>les uns après les autres, de haut en bas</b> : c'est une <span class="kw">séquence d'instructions</span>. Si on change l'ordre, on change le résultat.</p>`},
+  {h:"Les boucles (instructions itératives)", html:`<p>Une <span class="kw">boucle</span> répète un bloc d'instructions. Le programme est plus court et plus facile à modifier.</p>
+   <p><b>① Répéter un nombre de fois précis</b> : ce programme trace un carré.</p>${SW(S_CARRE)}
+   <p><b>② Répéter indéfiniment</b> : la boucle ne s'arrête jamais (surveillance, jeu…).</p>${SW(S_INF)}
+   <p><b>③ Répéter jusqu'à ce qu'une condition soit vraie</b> : le lutin avance jusqu'au bord, puis la boucle s'arrête.</p>${SW(S_JUSQ)}`},
+  {h:"Les boucles imbriquées", html:`<p>Une <span class="kw">boucle imbriquée</span> est une boucle placée <b>à l'intérieur</b> d'une autre boucle.</p>
+   ${SW(S_IMB)}
+   <p>La boucle intérieure trace un carré. La boucle extérieure le refait 6 fois en tournant de 60° : on obtient une rosace de 6 carrés.</p>
+   <p>🧮 Le bloc « avancer » s'exécute <b>6 × 4 = 24 fois</b> : on <b>multiplie</b> le nombre de tours des deux boucles.</p>`},
+  {h:"Les instructions conditionnelles", html:`<p>Une <span class="kw">condition</span> est une question dont la réponse est <b>vrai</b> ou <b>faux</b>. Dans Scratch, elle a une forme d'hexagone.</p>
+   <p><b>SI</b> la condition est vraie, <b>ALORS</b> on exécute les instructions. Ici, le programme teste sans arrêt la touche espace :</p>${SW(S_SI)}
+   <p>Avec <b>SINON</b>, on prévoit aussi quoi faire quand la condition est fausse :</p>${SW(S_SINON)}`},
+  {h:"Les variables", html:`<p>Une <span class="kw">variable</span> est une <b>case mémoire</b> qui a un <b>nom</b> et contient une <b>valeur</b> qui peut changer pendant le programme (score, vies, temps, compteur…).</p>
+   ${SW(S_VAR)}
+   <ul><li>« mettre compteur à 0 » <b>affecte</b> une valeur : c'est l'<b>initialisation</b>, au début du programme.</li>
+   <li>« ajouter 1 à compteur » augmente la valeur de 1.</li>
+   <li>Ici, le lutin dit 1, 2, 3, 4 puis 5.</li></ul>`}
+ ],
+ retenir:[
+  "Un algorithme est une suite ordonnée d'instructions ; un programme est un algorithme écrit dans un langage (Scratch, Python…).",
+  "Un événement (bloc chapeau) déclenche le programme ; les blocs s'exécutent dans l'ordre, de haut en bas.",
+  "Une boucle répète des instructions : n fois, indéfiniment ou jusqu'à ce qu'une condition soit vraie.",
+  "Boucles imbriquées : on multiplie les nombres de répétitions (3 × 4 = 12).",
+  "Si… alors… sinon : on exécute des instructions selon qu'une condition est vraie ou fausse.",
+  "Une variable est une case mémoire avec un nom et une valeur ; on l'initialise au début."
+ ],
+ cartes:[
+  {q:"Qu'est-ce qu'un algorithme ?", r:"Une suite d'instructions, dans un ordre précis, pour résoudre un problème ou réaliser une tâche."},
+  {q:"Qu'est-ce qu'un programme ?", r:"Un algorithme écrit dans un langage que la machine comprend (Scratch, Python…)."},
+  {q:"Qu'est-ce qu'une séquence d'instructions ?", r:"Des instructions exécutées les unes après les autres, dans l'ordre (de haut en bas dans Scratch)."},
+  {q:"À quoi sert le bloc « quand le drapeau vert est cliqué » ?", r:"À déclencher le programme quand un événement se produit."},
+  {q:"Qu'est-ce qu'une boucle ?", r:"Une instruction qui répète un bloc d'instructions (instruction itérative)."},
+  {q:"Quelles sont les 3 sortes de boucles dans Scratch ?", r:"Répéter n fois, répéter indéfiniment, répéter jusqu'à ce que…"},
+  {q:"Qu'est-ce qu'une boucle imbriquée ?", r:"Une boucle placée à l'intérieur d'une autre boucle."},
+  {q:"« Répéter 3 fois » contenant « répéter 5 fois avancer » : combien de fois « avancer » ?", r:"3 × 5 = 15 fois."},
+  {q:"Qu'est-ce qu'une condition ?", r:"Une question dont la réponse est vrai ou faux (bloc en forme d'hexagone)."},
+  {q:"Qu'est-ce qu'une instruction conditionnelle ?", r:"SI la condition est vraie, ALORS on exécute des instructions, SINON on en exécute d'autres."},
+  {q:"Différence entre « si… alors » et « si… alors… sinon » ?", r:"Avec « sinon », on prévoit aussi ce qu'il faut faire quand la condition est fausse."},
+  {q:"Qu'est-ce qu'une variable ?", r:"Une case mémoire qui a un nom et contient une valeur qui peut changer."},
+  {q:"Que fait « mettre score à 0 » ?", r:"Il affecte la valeur 0 à la variable score : c'est l'initialisation."},
+  {q:"Que fait « ajouter 1 à score » ?", r:"Il augmente de 1 la valeur de score."},
+  {q:"Quel angle pour tracer un triangle équilatéral avec Scratch ?", r:"Répéter 3 fois : avancer, puis tourner de 120°."}
+ ],
+ quiz:[
+  {q:"Combien de fois le lutin avance-t-il ?", code:Q_IMB, c:["12 fois","7 fois","4 fois","3 fois"], ok:0, e:"Boucles imbriquées : 3 × 4 = 12."},
+  {q:"Que trace ce programme ?", code:S_CARRE, c:["Un carré","Un triangle","Un cercle","Une ligne droite"], ok:0, e:"4 côtés égaux et 4 angles de 90° : un carré."},
+  {q:"Que trace ce programme ?", code:Q_TRI, c:["Un triangle","Un carré","Un hexagone","Une étoile"], ok:0, e:"3 côtés et 3 virages de 120° : un triangle équilatéral."},
+  {q:"Quel bloc répète des instructions sans jamais s'arrêter ?", c:["répéter indéfiniment","répéter 10 fois","si… alors","attendre 1 seconde"], ok:0, e:"La boucle « répéter indéfiniment » ne s'arrête jamais."},
+  {q:"Une condition est une question dont la réponse est…", c:["vrai ou faux","un nombre","un texte","une couleur"], ok:0, e:"Une condition est un booléen : vrai ou faux."},
+  {q:"L'utilisateur répond 50. Que dit le lutin ?", code:S_SINON, c:["Essaie encore !","Bravo !","56","Rien"], ok:0, e:"50 ≠ 56 : la condition est fausse, on exécute la partie « sinon »."},
+  {q:"Quelle est la valeur de score à la fin ?", code:Q_SCORE, c:["10","5","2","7"], ok:0, e:"On ajoute 2, cinq fois : 0 + 2 × 5 = 10."},
+  {q:"Quelle est la valeur de x à la fin ?", code:Q_X, c:["7","3","4","34"], ok:0, e:"x vaut 3, puis on lui affecte x + 4 = 7."},
+  {q:"Une variable, c'est…", c:["Une case mémoire avec un nom et une valeur qui peut changer","Un bloc qui fait avancer le lutin","Une boucle","Un lutin"], ok:0, e:"Exemples : score, vies, compteur, temps."},
+  {q:"Le bloc « quand le drapeau vert est cliqué » sert à…", c:["Déclencher le programme","Arrêter le programme","Répéter des instructions","Créer une variable"], ok:0, e:"C'est un événement qui lance le programme."},
+  {q:"Dans une séquence, les blocs s'exécutent…", c:["Les uns après les autres, de haut en bas","Tous en même temps","De bas en haut","Au hasard"], ok:0, e:"L'ordre des blocs compte !"},
+  {q:"Pourquoi utilise-t-on une boucle ?", c:["Pour répéter des instructions sans les recopier","Pour créer un lutin","Pour changer de couleur","Pour arrêter le programme"], ok:0, e:"Le programme est plus court et plus facile à modifier."}
+ ]
+},
+{
+ id:"logi", trim:2, acc:"#5bb5d9", soft:"#dff1f9", deep:"#1d6f8f", chap:"Algorithmique · Logigrammes", code:"OST2b · SFC3f · SFC3c · SFC3d", ico:"🔷",
+ titre:"Les logigrammes (algorigrammes)",
+ resume:"Symboles, séquence, condition, boucle, passage à Scratch",
+ sections:[
+  {h:"Qu'est-ce qu'un logigramme ?", html:`<p>Un <span class="kw">logigramme</span> (ou <span class="kw">algorigramme</span>) est la <b>représentation graphique d'un algorithme</b>. Il utilise des <b>symboles normalisés</b> reliés par des <b>flèches</b>, et se lit <b>de haut en bas</b>.</p>
+   <p>On le fait <b>avant de programmer</b>, pour organiser ses idées et vérifier l'algorithme, quel que soit le langage utilisé ensuite (Scratch, Python…).</p>`},
+  {h:"Les symboles à connaître", html:
+   symrow(SYM_T,"Début / Fin","Rectangle aux bords arrondis.")+
+   symrow(SYM_A,"Action (instruction)","Rectangle : « Allumer la lampe », « Avancer »…")+
+   symrow(SYM_D,"Test (condition)","Losange avec deux sorties : OUI et NON.")+
+   symrow(SYM_IO,"Entrée / Sortie","Parallélogramme : lire un capteur, afficher un message.")+
+   symrow(SYM_AR,"Liaison","Flèche : indique l'ordre des étapes.")},
+  {h:"Exemple 1 : une séquence", html:`${FC_SEQ}<p>Les actions s'enchaînent dans l'ordre, du début à la fin.</p>`},
+  {h:"Exemple 2 : une condition (éclairage automatique)", html:`${FC_LAMPE}
+   <p>Le système lit le capteur, puis le <b>losange</b> pose la question. <b>OUI</b> : il allume la lampe. <b>NON</b> : il l'éteint.</p>
+   <p>La flèche qui <b>remonte</b> crée une <b>boucle</b> : le système surveille en permanence, il n'y a donc pas de « Fin ».</p>`},
+  {h:"Exemple 3 : une boucle (LED qui clignote 5 fois)", html:`${FC_LED}
+   <p>Tant que le compteur n'est pas à 5, la flèche <b>NON</b> renvoie au début du clignotement. La même chose en Scratch :</p>${SW(S_LED)}`},
+  {h:"Du logigramme à Scratch", html:`<table class="rt"><tr><th>Logigramme</th><th>Scratch</th></tr>
+   <tr><td>Début</td><td>Bloc chapeau (événement)</td></tr>
+   <tr><td>Rectangle (action)</td><td>Bloc d'instruction</td></tr>
+   <tr><td>Losange + OUI / NON</td><td>« si… alors… sinon »</td></tr>
+   <tr><td>Flèche qui remonte</td><td>Boucle « répéter… »</td></tr>
+   <tr><td>Parallélogramme</td><td>Capteur, « demander », « dire »</td></tr></table>`}
+ ],
+ retenir:[
+  "Un logigramme (algorigramme) représente un algorithme avec des symboles normalisés reliés par des flèches.",
+  "Début / Fin : rectangle arrondi ; action : rectangle ; test : losange (OUI / NON) ; entrée / sortie : parallélogramme.",
+  "Il se lit de haut en bas, en suivant les flèches.",
+  "Un losange = une condition ; une flèche qui remonte = une boucle.",
+  "On fait le logigramme avant de programmer, puis on le traduit en Scratch."
+ ],
+ cartes:[
+  {q:"Qu'est-ce qu'un logigramme (algorigramme) ?", r:"La représentation graphique d'un algorithme, avec des symboles normalisés reliés par des flèches."},
+  {q:"Quel symbole pour le Début et la Fin ?", r:"Un rectangle aux bords arrondis."},
+  {q:"Quel symbole pour une action (instruction) ?", r:"Un rectangle."},
+  {q:"Quel symbole pour un test (condition) ?", r:"Un losange, avec deux sorties : OUI et NON."},
+  {q:"Quel symbole pour lire un capteur ou afficher un message ?", r:"Un parallélogramme (entrée / sortie)."},
+  {q:"À quoi servent les flèches ?", r:"À indiquer l'ordre des étapes (le sens de lecture)."},
+  {q:"Dans quel sens se lit un logigramme ?", r:"De haut en bas, en suivant les flèches."},
+  {q:"Comment repère-t-on une boucle dans un logigramme ?", r:"Une flèche remonte vers une étape précédente."},
+  {q:"Combien de sorties a un losange ?", r:"Deux : OUI (condition vraie) et NON (condition fausse)."},
+  {q:"À quel bloc Scratch correspond le losange ?", r:"Au bloc « si… alors… sinon » (ou à la condition d'une boucle)."},
+  {q:"Pourquoi faire un logigramme avant de programmer ?", r:"Pour organiser ses idées et vérifier l'algorithme, quel que soit le langage."}
+ ],
+ quiz:[
+  {q:"Quel symbole représente un test (condition) ?", c:["Un losange","Un rectangle","Un rectangle arrondi","Un parallélogramme"], ok:0, e:"Le losange a deux sorties : OUI et NON."},
+  {q:"« Allumer la lampe » se dessine dans…", c:["Un rectangle","Un losange","Un rectangle arrondi","Un cercle"], ok:0, e:"C'est une action : un rectangle."},
+  {q:"« Lire la température du capteur » se dessine dans…", c:["Un parallélogramme","Un losange","Un rectangle arrondi","Un triangle"], ok:0, e:"C'est une entrée : un parallélogramme."},
+  {q:"Le Début et la Fin sont représentés par…", c:["Un rectangle aux bords arrondis","Un losange","Un parallélogramme","Une flèche"], ok:0, e:"Le symbole « terminal » a des bords arrondis."},
+  {q:"Une flèche qui remonte vers une étape précédente indique…", c:["Une boucle","La fin du programme","Une erreur","Une variable"], ok:0, e:"Les étapes sont alors répétées."},
+  {q:"Il n'y a personne devant le capteur. Que fait le système ?", code:FC_LAMPE, c:["Il éteint la lampe, puis relit le capteur","Il allume la lampe","Il s'arrête","Il affiche « Fin »"], ok:0, e:"Branche NON : éteindre la lampe, puis la flèche remonte au capteur."},
+  {q:"Combien de fois la LED clignote-t-elle ?", code:FC_LED, c:["5 fois","1 fois","4 fois","Sans arrêt"], ok:0, e:"La boucle s'arrête quand le compteur vaut 5."},
+  {q:"Quel bloc Scratch correspond à un losange avec OUI et NON ?", c:["si… alors… sinon","avancer de 10 pas","quand le drapeau vert est cliqué","mettre score à 0"], ok:0, e:"Le losange est une condition."},
+  {q:"Un logigramme se lit…", c:["De haut en bas, en suivant les flèches","De droite à gauche","Dans n'importe quel ordre","De bas en haut"], ok:0, e:"Les flèches donnent l'ordre des étapes."},
+  {q:"Pourquoi fait-on un logigramme ?", c:["Pour organiser l'algorithme avant de programmer","Pour décorer le programme","Parce que Scratch l'exige","Pour remplacer le programme"], ok:0, e:"On le traduit ensuite dans n'importe quel langage."}
+ ]
+}
+];
 
 const FICHES = [
 {
@@ -495,9 +745,12 @@ const FICHES = [
 }
 ];
 
+FICHES.forEach(f=>{if(!f.trim)f.trim=1;});
+FICHES.push(...FICHES_T2);
+
 /* ===================== STOCKAGE ===================== */
 const KEY="techno3e-reseaux-v1";
-let P={maitrise:{},best:{}};
+let P={maitrise:{},best:{},t:1};
 try{const s=localStorage.getItem(KEY); if(s) P=Object.assign(P,JSON.parse(s));}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(P));}catch(e){}}
 
@@ -506,32 +759,65 @@ const $app=document.getElementById("app");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const byId=id=>FICHES.find(f=>f.id===id);
-let tab="home";
+let tab="acc";
+const LFO="data:image/jpeg;base64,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";
+const TRIMS=[
+ {n:1,titre:"Trimestre 1",sous:"Partie 1 · Réseau, binaire, cybersécurité",ico:"🌐",col:"#3eb3a6",src:"Bordeaux et de Versailles"},
+ {n:2,titre:"Trimestre 2",sous:"Partie 2 · Algorithmique et programmation",ico:"🧩",col:"#ef8a72",src:"Bordeaux et de Toulouse"},
+ {n:3,titre:"Trimestre 3",sous:"Partie 3 · Bientôt disponible",ico:"🚀",col:"#9079de",src:""}
+];
+let curT=P.t||1;
+const F=()=>FICHES.filter(f=>f.trim===curT);
 const vars=f=>`--acc:${f.acc};--soft:${f.soft};--deep:${f.deep}`;
 const setVars=f=>{$app.style.cssText=f?vars(f):"";};
 const LOGO=`<div class="logo">${["#f4a08a","#f6c56b","#a9d98a","#7fcfc4","#8fb4ee","#6ba3e8","#b59ce8","#ee9ccb","#e88ab9"].map(c=>`<i style="background:${c}"></i>`).join("")}</div>`;
 function setTab(t){tab=t;document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));window.scrollTo(0,0);}
-document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{setTab(b.dataset.tab); if(b.dataset.tab==="home")home(); if(b.dataset.tab==="flash")flashPick(); if(b.dataset.tab==="quiz")quizPick();});
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{setTab(b.dataset.tab); if(b.dataset.tab==="acc")accueil(); if(b.dataset.tab==="home")home(); if(b.dataset.tab==="flash")flashPick(); if(b.dataset.tab==="quiz")quizPick();});
+
+/* ===================== PAGE D'ACCUEIL ===================== */
+function accueil(){
+  setTab("acc");setVars();
+  $app.innerHTML=`
+  <div class="acc-logo"><img src="${LFO}" alt="Lycée français d'Oslo"></div>
+  <header class="top">${LOGO}<h1>TECHNOLOGIE</h1><div class="rainbow"></div><p class="sub">LFO - Gilles Daram</p><p class="sub2">Niveau 3e · Cycle 4</p></header>
+  <div class="card intro">
+    <p>Bienvenue ! Cet outil te permet de <b>réviser les notions de technologie de 3e</b>, au programme du cycle 4.</p>
+    <p>Choisis ton trimestre : pour chaque partie, tu trouveras les <b>fiches de connaissances</b>, des <b>flashcards</b> et des <b>quiz</b> pour t'entraîner à ton rythme.</p>
+  </div>
+  <div class="section-title">Choisis ton trimestre</div>
+  ${TRIMS.map(t=>{const fs=FICHES.filter(f=>f.trim===t.n);const m=fs.filter(f=>P.maitrise[f.id]).length;
+    return `<button class="card tri" data-t="${t.n}" style="background:${t.col}" ${fs.length?"":"disabled"}>
+      <span class="ico">${t.ico}</span>
+      <span><div class="tt">${t.titre}</div><div class="ts">${t.sous}</div>
+      <span class="tm">${fs.length?`${fs.length} fiche${fs.length>1?"s":""} · ${m} maîtrisée${m>1?"s":""}`:"À venir"}</span></span>
+      ${fs.length?'<span class="chev">›</span>':""}
+    </button>`;}).join("")}
+  <p class="note">Programme de technologie du cycle 4 (BO n°9 du 29 février 2024).</p>`;
+  $app.querySelectorAll(".tri:not([disabled])").forEach(b=>b.onclick=()=>{curT=+b.dataset.t;P.t=curT;save();home();});
+}
 
 /* ===================== ACCUEIL ===================== */
 function home(){
   setTab("home");setVars();
-  const n=FICHES.filter(f=>P.maitrise[f.id]).length;
+  const FS=F(), T=TRIMS[curT-1];
+  const n=FS.filter(f=>P.maitrise[f.id]).length;
   $app.innerHTML=`
-  <header class="top">${LOGO}<h1>TECHNOLOGIE</h1><div class="rainbow"></div><p class="sub">LFO - Gilles Daram - Révisions partie 1 (trimestre 1)</p><p class="sub2">Niveau 3e · Fiches de connaissances</p></header>
+  <button class="back" id="ba">‹ Accueil</button>
+  <header class="top">${LOGO}<h1>TECHNOLOGIE</h1><div class="rainbow"></div><p class="sub">LFO - Gilles Daram - Révisions partie ${curT} (trimestre ${curT})</p><p class="sub2">Niveau 3e · Fiches de connaissances</p></header>
   <div class="card progress-card">
     <div style="opacity:.85;font-weight:700;font-size:.85rem">Ma progression</div>
-    <div class="big">${n} / ${FICHES.length} fiches maîtrisées</div>
-    <div class="bar"><i style="width:${Math.round(n/FICHES.length*100)}%"></i></div>
+    <div class="big">${n} / ${FS.length} fiches maîtrisées</div>
+    <div class="bar"><i style="width:${Math.round(n/FS.length*100)}%"></i></div>
   </div>
-  ${[...new Set(FICHES.map(f=>f.chap))].map(ch=>`<div class="section-title">${ch}</div>`+FICHES.filter(f=>f.chap===ch).map(f=>`
+  ${[...new Set(FS.map(f=>f.chap))].map(ch=>`<div class="section-title">${ch}</div>`+FS.filter(f=>f.chap===ch).map(f=>`
    <button class="card fiche-item" data-id="${f.id}" style="${vars(f)}">
      <span class="ico">${f.ico}</span>
      <span><div><span class="badge">${f.code}</span>${P.maitrise[f.id]?'<span class="badge ok">✓ maîtrisée</span>':''}${P.best[f.id]!=null?`<span class="badge">quiz ${P.best[f.id]}/${f.quiz.length}</span>`:''}</div>
        <div class="t">${esc(f.titre)}</div><div class="m">${esc(f.resume)}</div></span>
      <span class="chev">›</span>
    </button>`).join("")).join("")}
-  <p class="note">Programme de technologie du cycle 4 (BO n°9 du 29 février 2024).<br>Contenus élaborés d'après les fiches de connaissances des académies de Bordeaux et de Versailles.</p>`;
+  <p class="note">Programme de technologie du cycle 4 (BO n°9 du 29 février 2024).<br>Contenus élaborés d'après les fiches de connaissances des académies de ${T.src}.</p>`;
+  document.getElementById("ba").onclick=accueil;
   $app.querySelectorAll(".fiche-item").forEach(b=>b.onclick=()=>fiche(b.dataset.id));
 }
 
@@ -578,11 +864,11 @@ function initConv(){
 function picker(title,sub,onPick){
   setVars();
   $app.innerHTML=`
-  <header class="top">${LOGO}<h1>${title}</h1><div class="rainbow"></div><p class="sub2">${sub}</p></header>
-  <button class="card fiche-item rb" data-all="1" style="background:linear-gradient(120deg,#fde7e0,#fdf1d6,#e3f4dc,#dcf3f0,#e2eefc,#ece6fb,#fbe5f0)"><span class="ico">🎲</span><span><div class="t">Tout mélanger</div><div class="m">Les ${FICHES.length} fiches</div></span><span class="chev">›</span></button>
+  <header class="top">${LOGO}<h1>${title}</h1><div class="rainbow"></div><p class="sub">Trimestre ${curT} · ${TRIMS[curT-1].sous.split(" · ")[1]}</p><p class="sub2">${sub}</p></header>
+  <button class="card fiche-item rb" data-all="1" style="background:linear-gradient(120deg,#fde7e0,#fdf1d6,#e3f4dc,#dcf3f0,#e2eefc,#ece6fb,#fbe5f0)"><span class="ico">🎲</span><span><div class="t">Tout mélanger</div><div class="m">Les ${F().length} fiches du trimestre</div></span><span class="chev">›</span></button>
   <div class="section-title">Par fiche</div>
-  ${FICHES.map(f=>`<button class="card fiche-item" data-id="${f.id}" style="--acc:${f.acc};--soft:${f.soft}"><span class="ico">${f.ico}</span><span><div><span class="badge">${f.code}</span></div><div class="t">${esc(f.titre)}</div></span><span class="chev">›</span></button>`).join("")}`;
-  $app.querySelectorAll(".fiche-item").forEach(b=>b.onclick=()=>onPick(b.dataset.all?FICHES.map(f=>f.id):[b.dataset.id]));
+  ${F().map(f=>`<button class="card fiche-item" data-id="${f.id}" style="--acc:${f.acc};--soft:${f.soft}"><span class="ico">${f.ico}</span><span><div><span class="badge">${f.code}</span></div><div class="t">${esc(f.titre)}</div></span><span class="chev">›</span></button>`).join("")}`;
+  $app.querySelectorAll(".fiche-item").forEach(b=>b.onclick=()=>onPick(b.dataset.all?F().map(f=>f.id):[b.dataset.id]));
 }
 function flashPick(){setTab("flash");picker("Flashcards","Touche la carte pour voir la réponse",flashStart);}
 function flashStart(ids,deck){
@@ -640,7 +926,7 @@ function quizStart(ids){
     <button class="back" id="bk">‹ Quiz</button>
     <div class="counter">Question ${i+1} / ${qs.length} · <span class="badge">${byId(q.f).code}</span></div>
     <div class="qbar"><i style="width:${i/qs.length*100}%"></i></div>
-    <div class="card"><div class="q">${esc(q.q)}</div>
+    <div class="card"><div class="q">${esc(q.q)}</div>${q.code?`<div class="scratch-wrap">${q.code}</div>`:""}
       ${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o.t)}</button>`).join("")}
       <div id="fb"></div></div>`;
     document.getElementById("bk").onclick=quizPick;
@@ -672,7 +958,7 @@ function quizStart(ids){
   show();
 }
 
-home();
+accueil();
 </script>
 </body>
 </html>
